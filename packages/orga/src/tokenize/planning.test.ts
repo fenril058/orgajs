@@ -116,4 +116,61 @@ describe('tokenize planning', () => {
 			}
 		])
 	})
+
+	it('handles timestamps with repeater (#69/#36)', () => {
+		assert.deepEqual(tokenize('DEADLINE: <2017-12-10 Sun .+1w>', options), [
+			{
+				_text: 'DEADLINE:',
+				type: 'planning.keyword',
+				value: 'DEADLINE'
+			},
+			{
+				_text: ' <2017-12-10 Sun .+1w>',
+				type: 'planning.timestamp',
+				value: {
+					date: new Date('2017-12-09T11:00:00.000Z'),
+					end: undefined,
+					repeater: { type: '.+', value: 1, unit: 'w' }
+				}
+			}
+		])
+		assert.deepEqual(
+			tokenize('DEADLINE: <2017-12-10 Sun .+1w -2d>', options),
+			[
+				{
+					_text: 'DEADLINE:',
+					type: 'planning.keyword',
+					value: 'DEADLINE'
+				},
+				{
+					_text: ' <2017-12-10 Sun .+1w -2d>',
+					type: 'planning.timestamp',
+					value: {
+						date: new Date('2017-12-09T11:00:00.000Z'),
+						end: undefined,
+						repeater: { type: '.+', value: 1, unit: 'w' },
+						warning: { type: '-', value: 2, unit: 'd' }
+					}
+				}
+			]
+		)
+	})
+
+	it('handles timestamps without day name (#99)', () => {
+		assert.deepEqual(tokenize('DEADLINE: <2018-01-01>', options), [
+			{
+				_text: 'DEADLINE:',
+				type: 'planning.keyword',
+				value: 'DEADLINE'
+			},
+			{
+				_text: ' <2018-01-01>',
+				type: 'planning.timestamp',
+				value: {
+					date: new Date('2017-12-31T11:00:00.000Z'),
+					end: undefined
+				}
+			}
+		])
+	})
 })
