@@ -110,9 +110,18 @@ describe('tokenize planning', () => {
 	it('knows these are not plannings', () => {
 		assert.deepEqual(tokenize('dEADLINE: <2018-01-01 Mon>', options), [
 			{
-				_text: 'dEADLINE: <2018-01-01 Mon>',
+				_text: 'dEADLINE: ',
 				type: 'text',
-				value: 'dEADLINE: <2018-01-01 Mon>'
+				value: 'dEADLINE: '
+			},
+			{
+				_text: '<2018-01-01 Mon>',
+				type: 'timestamp',
+				active: true,
+				value: {
+					date: new Date('2017-12-31T11:00:00.000Z'),
+					end: undefined
+				}
 			}
 		])
 	})

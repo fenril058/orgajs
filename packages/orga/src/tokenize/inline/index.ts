@@ -4,20 +4,28 @@ import type { Tokenizer } from '../index.js'
 import tokenizeFootnoteRef from './footnote.js'
 import tokenizeLink from './link.js'
 import tokenizeMath from './math.js'
+import tokenizeTimestamp from './timestamp.js'
 import tokenizeText from './text.js'
 
-const ALL: Tokenizer[] = [
+const createTokenizers = (
+	timezone: string = Intl.DateTimeFormat().resolvedOptions().timeZone
+): Tokenizer[] => [
 	tokenizeFootnoteRef,
 	tokenizeLink,
 	tokenizeMath,
+	tokenizeTimestamp(timezone),
 	tokenizeText()
 ]
 
 export const tokenize = (
 	reader: Reader,
-	tokenizers: Tokenizer[] = ALL,
-	{ ignoring }: { ignoring: string[] } = { ignoring: [] }
+	tokenizers?: Tokenizer[],
+	{
+		ignoring = [],
+		timezone
+	}: { ignoring?: string[]; timezone?: string } = {}
 ): Token[] => {
+	const _tokenizers = tokenizers ?? createTokenizers(timezone)
 	const { now, eat, jump, substring, getChar, toPoint } = reader
 
 	const _tokens: Token[] = []
@@ -50,7 +58,7 @@ export const tokenize = (
 			break // newline breaks inline
 		}
 
-		for (const t of tokenizers) {
+		for (const t of _tokenizers) {
 			const r = reader.read()
 			const tokens = t(r)
 			if (tokens) {
