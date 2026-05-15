@@ -22,9 +22,25 @@ export interface Attributed {
 	attributes: Attributes
 }
 
+export type TimeUnit = 'h' | 'd' | 'w' | 'm' | 'y'
+
+export interface TimestampRepeater {
+	type: '+' | '++' | '.+'
+	value: number
+	unit: TimeUnit
+}
+
+export interface TimestampDelay {
+	type: '-' | '--'
+	value: number
+	unit: TimeUnit
+}
+
 export interface Timestamp {
 	date: Date
 	end?: Date
+	repeater?: TimestampRepeater
+	warning?: TimestampDelay
 }
 
 export type Properties = Record<string, PropertyValue>
