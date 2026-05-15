@@ -84,7 +84,7 @@ export const tokenize = (text: string, options: LexerOptions): Lexer => {
 
 		// last resort
 		const currentLine = reader.read({ end: reader.endOfLine() })
-		const inlineTokens = inlineTok(currentLine)
+		const inlineTokens = inlineTok(currentLine, undefined, { timezone })
 		reader.jump(currentLine.now())
 		return [...all, ...inlineTokens]
 	}

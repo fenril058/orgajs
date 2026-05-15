@@ -185,6 +185,7 @@ export type Token =
 	| Tags
 	| PlanningKeyword
 	| PlanningTimestamp
+	| InlineTimestamp
 	| ListItemTag
 	| ListItemCheckbox
 	| ListItemBullet
@@ -211,6 +212,7 @@ export type PhrasingContent =
 	| EmptyLine
 	| HTML
 	| JSX
+	| InlineTimestamp
 
 export interface HorizontalRule extends Node {
 	type: 'hr'
@@ -236,6 +238,12 @@ export type Style =
 export interface Text extends Literal {
 	type: 'text'
 	style?: Style
+}
+
+export interface InlineTimestamp extends Node {
+	type: 'timestamp'
+	active: boolean
+	value: Timestamp
 }
 
 export interface Link extends Parent, Attributed {

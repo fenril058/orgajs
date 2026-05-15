@@ -44,5 +44,6 @@ export const nodeIdMap: Record<string, number> = Object.freeze({
 	'list.item.checkbox': i++,
 	'list.item.bullet': i++,
 	'table.hr': i++,
-	'table.columnSeparator': i++
+	'table.columnSeparator': i++,
+	timestamp: i++
 })

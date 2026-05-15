@@ -60,6 +60,12 @@ const phrasingContent: Handler = {
 			action: (_, { consume }) => {
 				consume()
 			}
+		},
+		{
+			test: 'timestamp',
+			action: (_, { consume }) => {
+				consume()
+			}
 		}
 	]
 }

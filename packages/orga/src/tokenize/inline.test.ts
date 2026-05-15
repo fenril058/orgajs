@@ -365,6 +365,73 @@ describe('Inline Tokenization', () => {
 		])
 	})
 
+	it('recon active timestamp', () => {
+		assert.deepEqual(tokenize('date: <2021-04-24 Sat>', { timezone: 'Pacific/Auckland' }), [
+			{ _text: 'date: ', type: 'text', value: 'date: ' },
+			{
+				_text: '<2021-04-24 Sat>',
+				type: 'timestamp',
+				active: true,
+				value: { date: new Date('2021-04-23T12:00:00.000Z'), end: undefined }
+			}
+		])
+	})
+
+	it('recon inactive timestamp', () => {
+		assert.deepEqual(tokenize('[2021-04-24 Sat]', { timezone: 'Pacific/Auckland' }), [
+			{
+				_text: '[2021-04-24 Sat]',
+				type: 'timestamp',
+				active: false,
+				value: { date: new Date('2021-04-23T12:00:00.000Z'), end: undefined }
+			}
+		])
+	})
+
+	it('recon timestamp with time', () => {
+		assert.deepEqual(tokenize('<2021-04-24 Sat 19:15>', { timezone: 'Pacific/Auckland' }), [
+			{
+				_text: '<2021-04-24 Sat 19:15>',
+				type: 'timestamp',
+				active: true,
+				value: { date: new Date('2021-04-24T07:15:00.000Z'), end: undefined }
+			}
+		])
+	})
+
+	it('recon timestamp date range', () => {
+		assert.deepEqual(
+			tokenize('<2019-08-19 Mon>--<2019-08-20 Tue>', { timezone: 'Pacific/Auckland' }),
+			[
+				{
+					_text: '<2019-08-19 Mon>--<2019-08-20 Tue>',
+					type: 'timestamp',
+					active: true,
+					value: {
+						date: new Date('2019-08-18T12:00:00.000Z'),
+						end: new Date('2019-08-19T12:00:00.000Z')
+					}
+				}
+			]
+		)
+	})
+
+	it('recon timestamp mixed with text', () => {
+		assert.deepEqual(
+			tokenize('before <2021-04-24 Sat> after', { timezone: 'Pacific/Auckland' }),
+			[
+				{ _text: 'before ', type: 'text', value: 'before ' },
+				{
+					_text: '<2021-04-24 Sat>',
+					type: 'timestamp',
+					active: true,
+					value: { date: new Date('2021-04-23T12:00:00.000Z'), end: undefined }
+				},
+				{ _text: ' after', type: 'text', value: ' after' }
+			]
+		)
+	})
+
 	it('recon invalid inline markups', () => {
 		assert.deepEqual(tokenize(`* word*`), [
 			{

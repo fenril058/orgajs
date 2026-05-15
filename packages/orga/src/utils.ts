@@ -18,6 +18,7 @@ export const isPhrasingContent = (token: Token): token is PhrasingContent => {
 		token.type === 'footnote.reference' ||
 		token.type === 'opening' ||
 		token.type === 'link' ||
-		token.type === 'newline'
+		token.type === 'newline' ||
+		token.type === 'timestamp'
 	)
 }
