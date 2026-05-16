@@ -24,10 +24,12 @@ const tokFootnoteRefernece = (reader: Reader) => {
 		})
 	}
 	if (label && now().offset === closing.offset) {
+		const closingChar = eat()
+		if (!closingChar) return
 		tokens.push({
 			type: 'closing',
 			element: 'footnote.reference',
-			position: eat().position
+			position: closingChar.position
 		})
 		return tokens
 	}
@@ -42,10 +44,12 @@ const tokFootnoteRefernece = (reader: Reader) => {
 	tokens.push(...more)
 	jump(closing)
 
+	const closingBracket = eat()
+	if (!closingBracket) return
 	tokens.push({
 		type: 'closing',
 		element: 'footnote.reference',
-		position: eat().position
+		position: closingBracket.position
 	})
 
 	return tokens

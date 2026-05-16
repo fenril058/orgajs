@@ -17,37 +17,31 @@ export default (todo: TodoKeywordSet) =>
 
 		const stars = eat(/^\*+(?=[ \t])/)
 		if (!stars) throw Error('not gonna happen')
+		eat('whitespaces')
 		buffer.push({
 			type: 'stars',
 			level: stars.value.length,
-			position: {
-				start: stars.position.start,
-				end: eat('whitespaces').position.start
-			}
+			position: stars.position
 		})
 		const keyword = eat(
 			RegExp(`${todos.map(encodeURIComponent).join('|')}(?=[ \t])`, 'y')
 		)
 		if (keyword) {
+			eat('whitespaces')
 			buffer.push({
 				type: 'todo',
 				keyword: keyword.value,
 				actionable: todo.actionable(keyword.value),
-				position: {
-					start: keyword.position.start,
-					end: eat('whitespaces').position.start
-				}
+				position: keyword.position
 			})
 		}
 		const priority = eat(/^\[#(A|B|C)\](?=[ \t])/y)
 		if (priority) {
+			eat('whitespaces')
 			buffer.push({
 				type: 'priority',
 				...priority,
-				position: {
-					start: priority.position.start,
-					end: eat('whitespaces').position.start
-				}
+				position: priority.position
 			})
 		}
 

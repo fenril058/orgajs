@@ -20,9 +20,11 @@ export default (reader: Reader): Token[] => {
 		return tokens
 	}
 
+	const startPipe = eat()
+	if (!startPipe) throw new Error('expected | at table start')
 	const startColumnSeparator: Token = {
 		type: 'table.columnSeparator',
-		position: eat().position
+		position: startPipe.position
 	}
 
 	const tokens: Token[] = []
@@ -38,6 +40,7 @@ export default (reader: Reader): Token[] => {
 
 		if (pipe) {
 			const c = eat('char')
+			if (!c) throw new Error('expected | separator')
 			tokens.push({
 				type: 'table.columnSeparator',
 				position: c.position

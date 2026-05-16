@@ -48,11 +48,12 @@ export const tokenize = (text: string, options: LexerOptions): Lexer => {
 	let cursor = 0
 
 	const tokenizers: Tokenizer[] = [
-		({ getChar, eat }) =>
-			getChar() === '\n' && {
-				type: 'newline',
-				position: eat('char').position
-			},
+		({ getChar, eat }) => {
+			if (getChar() !== '\n') return
+			const ch = eat('char')
+			if (!ch) return
+			return { type: 'newline', position: ch.position }
+		},
 		headline(todo),
 		drawer,
 		planning({ keywords: PLANNING_KEYWORDS, timezone }),

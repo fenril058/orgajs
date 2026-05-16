@@ -57,10 +57,12 @@ const tokenizeLink: Tokenizer = (reader: Reader) => {
 	}
 
 	jump(linkClosing)
+	const linkClosingChar = eat()
+	if (!linkClosingChar) return
 	tokens.push({
 		type: 'closing',
 		element: 'link',
-		position: eat().position
+		position: linkClosingChar.position
 	})
 
 	return tokens
